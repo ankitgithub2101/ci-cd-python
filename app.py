@@ -1,7 +1,12 @@
+from flask import Flask
+
+app = Flask(__name__)
+
+
 def add(a, b):
     return a + b
 
 
-result = add(10, 20)
-
-print("Result:", result)
+@app.route("/")
+def home():
+    return "Hello from my CI/CD app!"
